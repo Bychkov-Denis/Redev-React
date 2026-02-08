@@ -1,9 +1,10 @@
 import './App.css';
+import ParentComponent from './Components/ParentComponent';
 
 function App() {
   return (
     <>
-      <h1>Redev</h1>
+      <ParentComponent />
     </>
   );
 }
