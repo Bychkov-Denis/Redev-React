@@ -1,10 +1,15 @@
 import './App.css';
+import ProductCart from './components/ProductCart';
+import Profile from './components/Profile';
+import TodoList from './components/TodoList';
 
 function App() {
   return (
-    <>
-      <h1>Redev</h1>
-    </>
+    <div className="wrapper">
+      <Profile />
+      <TodoList />
+      <ProductCart />
+    </div>
   );
 }
 

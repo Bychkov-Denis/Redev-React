@@ -1,0 +1,59 @@
+* {
+  font-family: sans-serif;
+}
+
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.container {
+  padding: 10px;
+  border: 1px solid black;
+  border-radius: 12px;
+}
+
+button {
+  background-color: transparent;
+  border: 1px solid black;
+  font-size: 18px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+}
+
+li {
+  margin-bottom: 10px;
+}
+
+.profile__btns {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.todolist__btns {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.cart__item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.cart__btns {
+  display: flex;
+  gap: 10px;
+}
