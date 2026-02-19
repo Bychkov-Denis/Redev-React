@@ -1,0 +1,44 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+ul {
+  list-style: none;
+}
+
+li {
+  font-size: 18px;
+  margin: 0 0 10px 0;
+  border: 1px solid black;
+  padding: 10px;
+  border-radius: 12px;
+}
+
+body {
+  font-family: sans-serif;
+}
+
+.container {
+  max-width: 600px;
+  margin: 10px auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+button {
+  background-color: transparent;
+  color: black;
+  padding: 8px 12px;
+  cursor: pointer;
+  border-radius: 12px;
+}
+
+input {
+  background-color: transparent;
+  border-radius: 12px;
+  padding: 8px 12px;
+  outline: none;
+}
