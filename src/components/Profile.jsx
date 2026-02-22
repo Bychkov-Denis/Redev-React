@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import UserInfo from './UserInfo';
 
 const Profile = () => {
   const [user, setUser] = useState({
@@ -7,7 +8,9 @@ const Profile = () => {
     isActive: true,
   });
 
-  let { name, age, isActive } = user;
+  const [count, setCount] = useState(1);
+
+  let { age, isActive } = user;
 
   const changeName = () => {
     const newName = prompt('Введите новое имя пользователя');
@@ -23,17 +26,21 @@ const Profile = () => {
     setUser(user => ({ ...user, isActive: !isActive }));
   };
 
+  const increment = () => {
+    setCount(prev => prev + 1);
+  };
+
   return (
     <div className="container">
       <h2>Профиль пользователя</h2>
-      <p>Имя: {name}</p>
-      <p>Возраст: {age}</p>
-      <p>Активен: {isActive ? 'да' : 'нет'}</p>
       <div className="profile__btns">
+        <UserInfo user={user} />
         <button onClick={changeName}>Сменить имя</button>
         <button onClick={increaseAge}>Увеличить возраст</button>
         <button onClick={changeisActive}>Переключить активность</button>
       </div>
+      <p>Значнеие счётчика: {count}</p>
+      <button onClick={increment}>Увеличить значение счётчика на 1</button>
     </div>
   );
 };

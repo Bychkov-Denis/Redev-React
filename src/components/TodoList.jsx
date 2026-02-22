@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import TaskItem from './TaskItem';
 
 const TodoList = () => {
   const [tasks, setTasks] = useState(['Купить хлеб', 'Погулять с собакой']);
@@ -17,7 +18,7 @@ const TodoList = () => {
       <h2>Список задач</h2>
       <ul>
         {tasks.map((task, index) => (
-          <li key={index}>{task}</li>
+          <TaskItem title={task} key={index} />
         ))}
       </ul>
       <div className="todolist__btns">

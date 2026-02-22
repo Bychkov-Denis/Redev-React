@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useCallback, useState } from 'react';
+import CartItem from './CartItem';
 
 const ProductCart = () => {
   const [cart, setCart] = useState([
@@ -10,32 +11,31 @@ const ProductCart = () => {
     setCart([]);
   };
 
-  const changeCount = itemId => {
+  const changeCount = useCallback(itemId => {
     setCart(cart =>
       cart.map(item =>
         item.id === itemId ? { ...item, count: item.count + 1 } : item,
       ),
     );
-  };
+  }, []);
 
-  const deleteCartItem = itemId => {
+  const deleteCartItem = useCallback(itemId => {
     setCart(cart => cart.filter(item => item.id !== itemId));
-  };
+  }, []);
 
   return (
     <div className="container">
       <h2>Корзина товаров</h2>
       <ul>
         {cart.map(({ id, title, count }) => (
-          <li key={id} className="cart__item">
-            <p className="cart__name">
-              {title} (Кол-во: {count})
-            </p>
-            <div className="cart__btns">
-              <button onClick={() => changeCount(id)}>+1</button>
-              <button onClick={() => deleteCartItem(id)}>Удалить</button>
-            </div>
-          </li>
+          <CartItem
+            key={id}
+            id={id}
+            title={title}
+            count={count}
+            onIncrement={changeCount}
+            onDelete={deleteCartItem}
+          />
         ))}
       </ul>
       <button className="cart__btn" onClick={cleanCart}>
