@@ -1,0 +1,25 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: sans-serif;
+}
+
+button {
+  outline: none;
+  background-color: transparent;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid;
+  cursor: pointer;
+}
+
+.controls__container {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  padding: 20px;
+}
