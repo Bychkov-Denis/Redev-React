@@ -3,6 +3,11 @@ import './App.css';
 import CounterButton from './components/CounterButton';
 import ItemList from './components/ItemList';
 import SearchInput from './components/SearchInput';
+import WithRenderTracker from './components/WithRenderTracker';
+
+const CounterButtonWithTracker = WithRenderTracker(CounterButton);
+const SearchInputWithTracker = WithRenderTracker(SearchInput);
+const ItemListWithTracker = WithRenderTracker(ItemList);
 
 function App() {
   const [searchQuery, setSearchQuery] = useState('');
@@ -221,12 +226,12 @@ function App() {
 
   return (
     <div className="container">
-      <CounterButton count={count} incrementCount={incrementCount} />
-      <SearchInput
+      <CounterButtonWithTracker count={count} incrementCount={incrementCount} />
+      <SearchInputWithTracker
         searchQuery={searchQuery}
         handleChangeInput={handleChangeInput}
       />
-      <ItemList filteredTasks={filteredTasks} />
+      <ItemListWithTracker filteredTasks={filteredTasks} />
     </div>
   );
 }
